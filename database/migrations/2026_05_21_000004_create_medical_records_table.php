@@ -10,7 +10,6 @@ return new class extends Migration {
         Schema::create('medical_records', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained('patients')->cascadeOnDelete();
-            $table->date('visit_date');
             $table->string('diagnosis')->nullable();
             $table->text('treatment')->nullable();
             $table->text('prescription')->nullable();

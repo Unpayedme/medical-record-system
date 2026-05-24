@@ -27,7 +27,7 @@ Route::middleware([CheckSystemPassword::class])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::resource('patients', PatientController::class);
-
+    
     // medical records nested routes
     Route::get('patients/{patient}/medical-records/create', [MedicalRecordController::class, 'create'])->name('medical_records.create');
     Route::post('patients/{patient}/medical-records', [MedicalRecordController::class, 'store'])->name('medical_records.store');

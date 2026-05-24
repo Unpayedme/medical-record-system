@@ -35,7 +35,27 @@
             </div>
 
             @if(session('success'))
-                <div class="rounded-2xl bg-emerald-950/80 border border-emerald-600 p-4 text-emerald-100">{{ session('success') }}</div>
+                <div 
+                    id="success-alert"
+                    class="rounded-2xl bg-emerald-950/80 border border-emerald-600 p-4 text-emerald-100"
+                >
+                    {{ session('success') }}
+                </div>
+
+                <script>
+                    setTimeout(() => {
+                        const alert = document.getElementById('success-alert');
+
+                        if (alert) {
+                            alert.style.transition = 'opacity 0.5s ease';
+                            alert.style.opacity = '0';
+
+                            setTimeout(() => {
+                                alert.remove();
+                            }, 2000);
+                        }
+                    }, 3000); // 3 seconds
+                </script>
             @endif
             @if($errors->any())
                 <div class="rounded-2xl bg-rose-950/80 border border-rose-600 p-4 text-rose-100">

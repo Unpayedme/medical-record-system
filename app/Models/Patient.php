@@ -10,7 +10,7 @@ class Patient extends Model
     use HasFactory;
 
     protected $fillable = [
-        'patient_id', 'full_name', 'age', 'sex', 'address', 'contact_number', 'blood_type', 'allergies'
+        'patient_id', 'full_name', 'age', 'sex', 'address', 'contact_number',  'allergies'
     ];
 
     public function medicalRecords()

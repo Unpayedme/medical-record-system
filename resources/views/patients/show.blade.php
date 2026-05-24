@@ -1,45 +1,48 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="space-y-6">
-        <div class="rounded-[28px] bg-slate-900 p-6 shadow-lg ring-1 ring-slate-700">
-            <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                <div>
-                    <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Patient profile</p>
-                    <h1 class="mt-2 text-3xl font-semibold text-slate-100">{{ $patient->full_name }}</h1>
-                    <p class="mt-1 text-sm text-slate-400">Patient ID: <span class="font-medium text-slate-200">{{ $patient->patient_id }}</span></p>
-                </div>
-                <a href="{{ route('medical_records.create', $patient) }}" class="inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition">Add medical record</a>
+    <div class="space-y-6 h-screen flex flex-col">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div class="rounded-[28px] bg-slate-900 p-6 pr-[150px] shadow-lg ring-1 ring-slate-700 flex-2 h-full">
+                <div class="flex flex-row gap-4 lg:flex-col lg:items-center lg:justify-between h-full">
+                    <div class="flex flex-col gap-1 h-full flex-1">
+                        <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Patient profile</p>
+                        <h1 class="mt-2 text-3xl font-semibold text-slate-100">{{ $patient->full_name }}</h1>
+                        <p class="mt-1 text-sm text-slate-400">Patient ID: <span class="font-medium text-slate-200">{{ $patient->patient_id }}</span></p>
+                    </div>
+                    <a href="{{ route('medical_records.create', $patient) }}" class="inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition">Add medical record</a>
+                </div>  
             </div>
-        </div>
 
-        <div class="grid gap-4 lg:grid-cols-2">
-            <div class="rounded-[28px] bg-slate-900 p-6 shadow-lg ring-1 ring-slate-700">
-                <h2 class="text-lg font-semibold text-slate-100 mb-4">Patient details</h2>
-                <dl class="grid gap-4 sm:grid-cols-2">
-                    <div class="rounded-2xl bg-slate-950 p-4">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Age</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->age }}</dd>
-                    </div>
-                    <div class="rounded-2xl bg-slate-950 p-4">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Sex</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->sex }}</dd>
-                    </div>
-                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Address</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->address }}</dd>
-                    </div>
-                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Contact</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->contact_number }}</dd>
-                    </div>
-                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Allergies</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->allergies ?: 'No allergies recorded' }}</dd>
-                    </div>
-                </dl>
+            <div class="grid gap-4 lg:grid-cols-1 flex-1">
+                <div class="rounded-[28px] bg-slate-900 p-6 shadow-lg ring-1 ring-slate-700">
+                    <h2 class="text-lg font-semibold text-slate-100 mb-4">Patient details</h2>
+                    <dl class="grid gap-4 sm:grid-cols-2">
+                        <div class="rounded-2xl bg-slate-950 p-4">
+                            <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Age</dt>
+                            <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->age }}</dd>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950 p-4">
+                            <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Sex</dt>
+                            <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->sex }}</dd>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
+                            <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Address</dt>
+                            <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->address }}</dd>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
+                            <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Contact</dt>
+                            <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->contact_number }}</dd>
+                        </div>
+                        <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
+                            <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Allergies</dt>
+                            <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->allergies ?: 'No allergies recorded' }}</dd>
+                        </div>
+                    </dl>
+                </div>
             </div>
         </div>
+        
 
         <div class="rounded-[32px] bg-slate-950 p-6 shadow-lg ring-1 ring-slate-700 overflow-auto">
             <div class="flex items-center justify-between mb-5">
