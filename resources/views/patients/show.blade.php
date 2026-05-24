@@ -29,11 +29,7 @@
                         <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Address</dt>
                         <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->address }}</dd>
                     </div>
-                    <div class="rounded-2xl bg-slate-950 p-4">
-                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Blood type</dt>
-                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->blood_type }}</dd>
-                    </div>
-                    <div class="rounded-2xl bg-slate-950 p-4">
+                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
                         <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Contact</dt>
                         <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->contact_number }}</dd>
                     </div>
