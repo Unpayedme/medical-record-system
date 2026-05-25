@@ -6,8 +6,12 @@ use Illuminate\Http\Request;
 
 class UnlockController extends Controller
 {
-    public function show()
+    public function show(Request $request)
     {
+        // If already logged in, redirect to dashboard
+        if ($request->session()->get('unlocked', false)) {
+            return redirect()->route('dashboard');
+        }
         return view('auth.password');
     }
 

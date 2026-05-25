@@ -40,7 +40,6 @@ class PatientController extends Controller
             'sex' => 'nullable|in:Male,Female,Other',
             'address' => 'nullable|string|max:500',
             'contact_number' => 'nullable|string|max:50',
-            'blood_type' => 'nullable|string|max:10',
             'allergies' => 'nullable|string',
         ]);
 
@@ -53,7 +52,7 @@ class PatientController extends Controller
 
     public function show(Patient $patient)
     {
-        $medicalRecords = $patient->medicalRecords()->orderByDesc('visit_date')->get();
+        $medicalRecords = $patient->medicalRecords()->get();
         return view('patients.show', compact('patient', 'medicalRecords'));
     }
 
@@ -70,7 +69,6 @@ class PatientController extends Controller
             'sex' => 'nullable|in:Male,Female,Other',
             'address' => 'nullable|string|max:500',
             'contact_number' => 'nullable|string|max:50',
-            'blood_type' => 'nullable|string|max:10',
             'allergies' => 'nullable|string',
         ]);
 

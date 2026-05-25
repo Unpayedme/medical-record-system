@@ -2,65 +2,49 @@
 
 @section('content')
     <div class="space-y-6">
-        <!-- Header Card -->
-        <div class="rounded-2xl bg-gradient-to-r from-slate-900 to-slate-800 p-8 shadow-lg border border-slate-700">
+        <div class="rounded-[28px] bg-slate-900 p-6 shadow-lg ring-1 ring-slate-700">
             <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
-                    <p class="text-xs uppercase tracking-widest text-indigo-400 font-semibold">👤 Patient Profile</p>
-                    <h1 class="mt-2 text-4xl font-bold text-slate-100">{{ $patient->full_name }}</h1>
-                    <p class="mt-2 text-sm text-slate-300">
-                        <span class="inline-block bg-slate-800 text-indigo-300 px-3 py-1 rounded-full font-mono font-semibold border border-slate-700">
-                            ID: {{ $patient->patient_id }}
-                        </span>
-                    </p>
+                    <p class="text-sm uppercase tracking-[0.2em] text-slate-500">Patient profile</p>
+                    <h1 class="mt-2 text-3xl font-semibold text-slate-100">{{ $patient->full_name }}</h1>
+                    <p class="mt-1 text-sm text-slate-400">Patient ID: <span class="font-medium text-slate-200">{{ $patient->patient_id }}</span></p>
                 </div>
-                <a href="{{ route('medical_records.create', $patient) }}" class="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-200">
-                    ➕ Add Medical Record
-                </a>
+                <a href="{{ route('medical_records.create', $patient) }}" class="inline-flex items-center justify-center rounded-full bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow hover:bg-indigo-700 transition">Add medical record</a>
             </div>
         </div>
 
-        <!-- Patient Details Grid -->
-        <div class="grid gap-4 lg:grid-cols-3">
-            <!-- Full Name -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-blue-400 font-semibold">Full Name</p>
-                <p class="mt-3 text-xl font-bold text-slate-100">{{ $patient->full_name }}</p>
-            </div>
-
-            <!-- Age -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-purple-400 font-semibold">Age</p>
-                <p class="mt-3 text-3xl font-bold text-slate-100">{{ $patient->age }}</p>
-            </div>
-
-            <!-- Sex -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-pink-400 font-semibold">Sex</p>
-                <p class="mt-3 text-xl font-bold text-slate-100">{{ $patient->sex }}</p>
-            </div>
-        </div>
-
-        <!-- Contact & Address & Blood Type -->
-        <div class="grid gap-4 lg:grid-cols-3">
-            <!-- Contact Number -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-green-400 font-semibold">Contact Number</p>
-                <p class="mt-3 text-lg font-mono text-slate-100">{{ $patient->contact_number }}</p>
-            </div>
-
-            <!-- Address -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-emerald-400 font-semibold">Address</p>
-                <p class="mt-3 text-base text-slate-200">{{ $patient->address }}</p>
-            </div>
-
-            <!-- Blood Type -->
-            <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">
-                <p class="text-xs uppercase tracking-widest text-red-400 font-semibold">🩸 Blood Type</p>
-                <p class="mt-3 text-2xl font-bold text-slate-100">{{ $patient->blood_type ?: 'N/A' }}</p>
+        <div class="grid gap-4 lg:grid-cols-2">
+            <div class="rounded-[28px] bg-slate-900 p-6 shadow-lg ring-1 ring-slate-700">
+                <h2 class="text-lg font-semibold text-slate-100 mb-4">Patient details</h2>
+                <dl class="grid gap-4 sm:grid-cols-2">
+                    <div class="rounded-2xl bg-slate-950 p-4">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Age</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->age }}</dd>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950 p-4">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Sex</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->sex }}</dd>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Address</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->address }}</dd>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950 p-4">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Blood type</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->blood_type }}</dd>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950 p-4">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Contact</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->contact_number }}</dd>
+                    </div>
+                    <div class="rounded-2xl bg-slate-950 p-4 sm:col-span-2">
+                        <dt class="text-xs uppercase tracking-[0.2em] text-slate-400">Allergies</dt>
+                        <dd class="mt-2 text-sm font-medium text-slate-100">{{ $patient->allergies ?: 'No allergies recorded' }}</dd>
+                    </div>
+                </dl>
             </div>
         </div>
+        
 
         <!-- Allergies -->
         <div class="rounded-xl bg-slate-900 p-6 shadow-md border border-slate-700">

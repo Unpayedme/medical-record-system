@@ -15,7 +15,6 @@ return new class extends Migration {
             $table->enum('sex', ['Male','Female','Other'])->nullable();
             $table->string('address')->nullable();
             $table->string('contact_number')->nullable();
-            $table->string('blood_type')->nullable();
             $table->text('allergies')->nullable();
             $table->timestamps();
         });
