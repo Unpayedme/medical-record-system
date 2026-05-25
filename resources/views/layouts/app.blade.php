@@ -35,7 +35,13 @@
             </div>
 
             @if(session('success'))
-                <div class="rounded-2xl bg-emerald-950/80 border border-emerald-600 p-4 text-emerald-100">{{ session('success') }}</div>
+                <div class="rounded-2xl bg-emerald-950/80 border border-emerald-600 p-4 text-emerald-100" id="success">{{ session('success') }}
+                </div>
+                <script>
+                    setTimeout(() => {
+                        document.getElementById('success').remove();
+                    }, 2000);
+                </script>
             @endif
             @if($errors->any())
                 <div class="rounded-2xl bg-rose-950/80 border border-rose-600 p-4 text-rose-100">

@@ -35,6 +35,10 @@
                     <span class="text-sm font-medium text-slate-400">Contact number</span>
                     <input name="contact_number" value="{{ old('contact_number') }}" placeholder="0917-123-4567" class="w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20" />
                 </label>
+                <label class="space-y-2">
+                    <span class="text-sm font-medium text-slate-400">Blood Type</span>
+                    <input name="blood_type" value="{{ old('blood_type') }}" placeholder="O+, O-, A+, A-, B+, B-, AB+, AB-" class="w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20" />
+                </label>
                 <label class="space-y-2 lg:col-span-2">
                     <span class="text-sm font-medium text-slate-400">Address</span>
                     <input name="address" value="{{ old('address') }}" placeholder="123 Clinic Street" class="w-full rounded-2xl border border-slate-700 bg-slate-800 px-4 py-3 text-slate-100 focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/20" />
